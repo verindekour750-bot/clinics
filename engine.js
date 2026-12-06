@@ -1,0 +1,81 @@
+/* Roit Cove preview engine: renders a clinic site from the master dental design */
+(async function(){
+const CDN='https://cdn.jsdelivr.net/gh/verindekour750-bot/dr-anant-pal-singh@769c0c684560540af1bcc39512701bde6fec6095/';
+const RULES={"R": [["Dr Anant Pal <em>Singh</em>", "{{LOGO}}"], ["Signature of Dr Anant Pal Singh", "Signature of {{DOC}}"], [">Anant Pal Singh</text>", ">{{SIGN}}</text>"], ["Dr Anant Pal Singh", "{{DOC}}"], ["Dr Singh", "{{DRS}}"], ["Anant Pal Singh", "{{DOCNAME}}"], ["Medicare Clinic Juhu", "{{CLINIC}} {{AREA}}"], ["Medicare Clinic", "{{CLINIC}}"], ["General Physician and Surgeon", "{{ROLE}}"], ["General physician and surgeon", "{{ROLE}}"], ["MBBS (Bom), FAGE", "{{QUAL}}"], ["Justdial", "Google"], ["Juhu Mumbai", "{{AREA}} {{CITY}}"], ["<span class=\"w\" style=\"--i:0\" aria-hidden=\"true\">Dr</span><span class=\"w\" style=\"--i:1\" aria-hidden=\"true\">Anant</span><span class=\"w\" style=\"--i:2\" aria-hidden=\"true\">Pal</span><em class=\"w\" style=\"--i:3\" aria-hidden=\"true\">Singh</em>", "{{MAST}}"], ["Creado Apartments, Juhu Gaothan #2, Juhu Church Road, Vile Parle (W), Mumbai 400049", "{{ADDR}}"], ["Creado Apartments, Juhu Gaothan #2<br>Juhu Church Road, Vile Parle (W)<br>Mumbai 400049", "{{ADDRBR}}"], ["Juhu Gaothan #2, Vile Parle (W), Mumbai 400049. Near ISKCON Temple and Juhu Bus Depot, opposite Welcome Medical Store. Open daily till 11 PM.", "{{ADDRREST}} {{NEAR}} {{HOURS_SENT}}"], ["Near ISKCON Temple and Juhu Bus Depot, opposite Welcome Medical Store.", "{{NEAR}}"], ["Near ISKCON Temple and Juhu Bus Depot", "{{NEAR_SHORT}}"], ["Opposite Welcome Medical Store, a short walk from ISKCON Temple and Juhu Bus Depot. Open daily, till late.", "{{NEAR}} {{HOURS_SENT}}"], ["{{CLINIC}} is at Creado Apartments, Juhu Gaothan #2, on Juhu Church Road, Vile Parle (W). It has been {{DRS}}'s practice for more than three decades.", "{{CLINIC}} is at {{ADDR}}. {{CLINIC_LINE}}"], ["{{DOC}}, {{QUAL}}, has practised from {{CLINIC}}, Creado Apartments, Juhu Church Road, since 1992, a short walk from ISKCON Temple.", "{{ABOUT1}}"], ["Over three decades, patients who first came as young adults now bring their children and their parents. On Google, 515 patients give him an average of 4.8 out of 5 and describe him as compassionate, patient and attentive.", "{{ABOUT2}}"], ["{{CLINIC}} opened on Juhu Church Road in 1992. Patients who first came as young adults now bring their children and their parents. They describe {{DRS}} as compassionate, patient and attentive, and many have seen him for years.", "{{HOME_INTRO}}"], ["The chairs, the tools and the materials have changed many times since 1992. What patients come back for has stayed the same: a dentist who takes his time, explains honestly, and treats them like family.", "{{ARCHIVE}}"], ["The dentist behind {{CLINIC}} on Juhu Church Road, caring for the same families since 1992.", "{{ABOUT_LEDE}}"], ["34 years of gentle, careful dentistry", "{{YEARS}} years of gentle, careful dentistry"], ["Three decades on Juhu Church Road", "{{YEARS}} years in {{AREA}}"], ["{{CLINIC}} opens on Juhu Church Road.", "{{DRS}} begins practice."], ["Bombay University, year to add.", "{{EDU}}"], ["A neighbourhood dental clinic since 1992", "A neighbourhood dental clinic in {{AREA}}"], ["Listed as open daily until 11 PM. To be confirmed with the clinic before launch.", "{{HOURS_SENT}}"], ["Sketch map of Juhu Church Road, with the clinic near ISKCON Temple and Juhu Bus Depot", "Sketch map of {{STREET}}, with the clinic near {{LM1}} and {{LM2}}"], ["ISKCON Temple, Juhu, a short walk away", "{{LM1}}, nearby"], ["Juhu Bus Depot is right nearby", "{{LM2}} is close by"], ["Welcome Medical Store, directly opposite the clinic", "{{LM3}}"], ["Opposite Welcome Medical Store", "{{LM3}}"], ["ISKCON Temple", "{{LM1}}"], ["Juhu Bus Depot", "{{LM2}}"], ["Welcome", "{{LM3S}}"], ["Clinic entrance on Juhu Church Road", "The clinic, {{AREA}}"], ["Daily, till 11 PM", "{{HOURS_SHORT}}"], ["Open daily, till 11 PM", "{{HOURS_SHORT}}"], ["Open daily till 11 PM", "{{HOURS_SHORT}}"], ["Years on Juhu Church Road", "Years in practice"], ["Juhu Church Road", "{{STREET}}"], ["<b data-n=\"1992\" data-from=\"1940\">1992", "<b data-n=\"{{SINCE}}\" data-from=\"1940\">{{SINCE}}"], ["<b data-n=\"34\">34", "<b data-n=\"{{YEARS}}\">{{YEARS}}"], ["<b data-n=\"4.8\" data-d=\"1\">4.8", "<b data-n=\"{{RATING}}\" data-d=\"1\">{{RATING}}"], ["<span data-n=\"4.8\" data-d=\"1\">4.8", "<span data-n=\"{{RATING}}\" data-d=\"1\">{{RATING}}"], ["<b data-n=\"515\">515", "<b data-n=\"{{COUNT}}\">{{COUNT}}"], ["515 ratings, an average of 4.8 out of 5, and families who keep coming back.", "{{COUNT}} ratings, an average of {{RATING}} out of 5, and families who keep coming back."], ["4.8 average from 515", "{{RATING}} average from {{COUNT}}"], ["4.8 from 515", "{{RATING}} from {{COUNT}}"], ["515 patient ratings", "{{COUNT}} patient ratings"], ["of 515", "of {{COUNT}}"], ["three generations of smiles", "{{THREEGEN}}"], ["Since 1992", "Since {{SINCE}}"], ["since 1992", "since {{SINCE}}"], ["Issue 34", "Issue {{YEARS}}"], ["issue 34", "issue {{YEARS}}"], ["A short review helps other families in Juhu", "A short review helps other families in {{AREA}}"], ["CLINIC={wa:'',phone:''}", "CLINIC={wa:'{{WA}}',phone:'{{PHONE}}'}"]], "REG2": [["https://www\\.google\\.com/maps/search/\\?api=1&query=Medicare[^\"]*", "{{MAPS}}"], ["https://www\\.justdial\\.com/[^\"]*", "{{MAPS}}"], ["(?<![\\w/.-])Juhu(?![\\w-])", "{{AREA}}"], [">1992<", ">{{SINCE}}<"], ["Mumbai 400049", "{{ADDR3}}"]], "R3": [["\"Many have been going to him for years, and recommend him highly to others.\"", "\"{{QUOTE2}}\""], ["\"Compassionate, patient and attentive to his patients' needs.\"", "\"{{QUOTE1}}\""], ["\"Compassionate, patient and attentive to his patients' needs\"", "\"{{QUOTE1}}\""], ["\"Many have been going to him for years.\"", "\"{{QUOTE2}}\""], ["\"Many have been going to him for years\"", "\"{{QUOTE2}}\""], ["How he works", "How {{HE}} works"], ["Read his story", "Read {{HIS}} story"], ["he treats", "{{HE}} treats"], ["Raise a hand and he pauses", "Raise a hand and {{HE}} pauses"], ["before he begins", "before {{HE}} begins"], ["explain what he finds", "explain what {{HE}} finds"], [", he will say so", ", {{HE}} will say so"], ["Creado Apartments, ", "{{ADDR1}}, "], ["data-d=\"1\" style=\"font:800 clamp(100px,13vw,180px)/.9 var(--serif);font-stretch:76%\">4.8", "data-d=\"1\" style=\"font:800 clamp(100px,13vw,180px)/.9 var(--serif);font-stretch:76%\">{{RATING}}"], ["Where to find him", "Where to find {{HIM}}"], ["Justdial", "Google"], ["<p class=\"legal\">", "<p class=\"legal\">Design preview by Roit Cove, not yet the clinic's official website<i class=\"sep\"></i>"]], "REG3": [[">4\\.8<", ">{{RATING}}<"]]};
+const parts=location.pathname.split('/').filter(Boolean); // [repo, slug, page]
+const slug=window.__SLUG||parts[1]||''; let C=window.CLINIC_DATA||(window.CLINICS||{})[slug];
+if(!C){document.title='Not found';document.body&&(document.body.innerHTML='<p style="font:16px sans-serif;padding:40px">Page not found.</p>');return;}
+if(!window.__PAGE && parts.length===2 && !location.pathname.endsWith('/')){location.replace(location.pathname+'/'+location.search);return;}
+const esc=s=>String(s==null?'':s);
+const words=s=>esc(s).trim().split(/\s+/);
+const doc=C.doc||'';                       // e.g. "Dr Rani Patil" or ""
+const docname=doc.replace(/^Dr\.?\s*/i,'');
+const g=C.gender||'';
+const HE=doc?(g==='f'?'she':'he'):'the dentist', HIS=doc?(g==='f'?'her':'his'):"the clinic's", HIM=doc?(g==='f'?'her':'him'):'the clinic';
+const DRS=doc?('Dr '+words(docname).slice(-1)[0]):'the dentist';
+const head=C.clinic;
+const hw=words(C.mastName||head);
+const MAST=hw.map((w,i)=>i===hw.length-1&&hw.length>1?`<em class="w" style="--i:${i}" aria-hidden="true">${w}</em>`:`<span class="w" style="--i:${i}" aria-hidden="true">${w}</span>`).join('');
+const lw=words(head); const LOGO=lw.length>1?lw.slice(0,-1).join(' ')+' <em>'+lw.slice(-1)[0]+'</em>':head;
+const since=+C.since||0, YEARS=since?Math.max(1,2026-since):0;
+const V={
+ LOGO, MAST, DOC:head, DOCNAME:docname||C.clinic, SIGN:docname||C.clinic, DRS, HE, HIS, HIM,
+ CLINIC:C.clinic, AREA:C.area, CITY:C.city, STREET:C.street||C.area, ROLE:C.role||'Dental Surgeon', QUAL:C.qual||'BDS',
+ ADDR:C.addr, ADDR1:C.addr1||C.clinic, ADDRBR:esc(C.addr).split(/,\s*/).reduce((a,p,i,arr)=>a+(i?(i%2?', ':'<br>'):'')+p,''),
+ ADDRREST:C.addr, ADDR3:C.city, NEAR:C.near||('In '+C.area+', '+C.city+'.'), NEAR_SHORT:C.nearShort||('In '+C.area),
+ LM1:C.lm1||C.area, LM2:C.lm2||C.city, LM3:C.lm3||(C.area+', '+C.city), LM3S:C.lm3s||C.area,
+ HOURS_SHORT:C.hours||'Hours on Google', HOURS_SENT:C.hoursSent||((C.hours||'See Google for hours')+'.'),
+ RATING:C.rating, COUNT:C.count, SINCE:since, YEARS,
+ MAPS:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(C.clinic+' '+(C.addr||C.city)),
+ WA:C.wa||'', PHONE:C.phone||'',
+ QUOTE1:C.quote1||'Explains everything clearly, painless treatment', QUOTE2:C.quote2||'Patients recommend the clinic to family and friends',
+ THREEGEN:C.threegen||((+C.count>=1000?'thousands':'hundreds')+' of happy smiles'),
+ HOME_INTRO:C.intro||`${C.clinic} has cared for patients in ${C.area}, ${C.city}${since?' since '+since:''}. ${C.count} patients rate it ${C.rating} out of 5 on Google, and many come back with their families.`,
+ ARCHIVE:C.archive||`Dentistry keeps changing, from digital X rays to modern implants and aligners. What patients come back for has stayed the same: unhurried care, honest explanations, and treatment that is planned around them.`,
+ ABOUT_LEDE:C.lede||`The team behind ${C.clinic} in ${C.area}, caring for families${since?' since '+since:' across '+C.city}.`,
+ ABOUT1:C.about1||`${head} has looked after patients at ${C.clinic}, ${C.area}${since?', since '+since:''}.`,
+ ABOUT2:C.about2||`On Google, ${C.count} patients give the clinic an average of ${C.rating} out of 5.`,
+ CLINIC_LINE:C.clinicLine||(since?`It has served ${C.area} since ${since}.`:`Patients come from across ${C.city}.`),
+ STREETUP:esc(C.street||C.area).toUpperCase(), DAYS:C.days||7, QUALSHORT:(C.qual||'BDS').split(/[ ,]/)[0], EDU:C.edu||'Qualified dental surgeons, registered with the Dental Council of India.'
+};
+
+const EXTRA=[["from './optics.js'","from '"+CDN+"optics.js'"],
+['>MBBS</b>','>{{QUALSHORT}}</b>'],['>FAGE</b>','>{{COUNT}}</b>'],['Fellowship, year to add.','Patients who have reviewed the clinic on Google.'],
+['>2000s</b>','>{{CITY}}</b>'],['A second generation of patients begins to arrive.','Families from across {{CITY}} keep coming back.'],
+['Outlined cards are milestones still to collect from {{DRS}}','Details shared by the clinic'],
+['JUHU CHURCH ROAD','{{STREETUP}}'],['{{DOC}}, left','Inside {{CLINIC}}'],['One dentist, one address,','One clinic, one address,'],['>His story<','>Our story<'],
+['One dentist across the years means your dental history is already understood','One team across the years means your dental history is already understood'],
+["Google's summary of {{COUNT}} patient ratings",'From a patient review on Google'],
+[', arms folded, in a light blue shirt and white turban',''],[', left, in a white shirt and turban, with a guest',' at the clinic'],['{{DRS}} with a guest','At the clinic'],['{{DRS}} with a patient','With a patient']];
+const NOSINCE=[['<b data-n="{{SINCE}}" data-from="1940">{{SINCE}}</b><span>{{CLINIC}} opens</span>','<b data-n="8">8</b><span>Core treatments</span>'],
+['<b data-n="{{YEARS}}">{{YEARS}}</b><span>Years in practice</span>','<b data-n="{{DAYS}}">{{DAYS}}</b><span>Days open a week</span>'],
+['Issue {{YEARS}}','Issue 01'],['issue {{YEARS}}','issue 01'],['Since {{SINCE}}<i class="sep"></i>{{AREA}}','{{CITY}}<i class="sep"></i>{{AREA}}'],['since {{SINCE}}','rated {{RATING}}'],
+['<b class="outline" aria-hidden="true">{{SINCE}}</b>','<b class="outline" aria-hidden="true">{{RATING}}</b>'],
+['<dt>In practice since</dt><dd>{{SINCE}}</dd>','<dt>Open</dt><dd>{{HOURS_SHORT}}</dd>'],
+['{{YEARS}} years of gentle, careful dentistry','Gentle, careful dentistry'],['{{YEARS}} years in {{AREA}}','A clinic in {{AREA}}'],
+['>{{SINCE}}</b><p style="margin:0;font-size:17px">{{DRS}} begins practice.','>{{AREA}}</b><p style="margin:0;font-size:17px">{{CLINIC}} opens its doors.']];
+const tx=s=>{
+ for(const [a,b] of RULES.R) s=s.split(a).join(b);
+ for(const [p,b] of RULES.REG2) s=s.replace(new RegExp(p,'g'),b);
+ for(const [a,b] of RULES.R3) s=s.split(a).join(b);
+ for(const [p,b] of RULES.REG3) s=s.replace(new RegExp(p,'g'),b);
+ for(const [a,b] of EXTRA) s=s.split(a).join(b);
+ if(!C.since) for(const [a,b] of NOSINCE) s=s.split(a).join(b);
+ s=s.replace(/,[^",]*(?:arms folded|white shirt)[^"]*turban[^"]*/g,'');
+ s=s.replace(/\{\{(\w+)\}\}/g,(m,k)=>k in V?esc(V[k]):m);
+ const ph=(C.photos||[]).map(p=>/^https?:/.test(p)?p:'https://lh3.googleusercontent.com/grass-cs/'+p+'=w1200-h1500-k-no');
+ s=s.split('doctor.webp').join(ph[0]||'chair.webp');
+ s=s.split('moment.webp').join(ph[1]||'tools.webp');
+ let k=2; s=s.replace(/\[''\s*,\s*'/g,m=>ph[k]?"['"+ph[k++]+"','":m);
+ s=s.split(C.clinic+', '+C.clinic).join(C.clinic).split(C.addr1+', <em>'+(C.street||C.area)+'</em>').join(C.addr1+', <em>'+C.area+'</em>');
+ if(!doc) s=s.replace(/\. the dentist/g,'. The dentist').replace(/before the dentist begins/g,'before treatment begins');
+ return s;
+};
+const page=window.__PAGE||(/\.html$/.test(parts[2]||'')?parts[2]:'index.html');
+const [h,j]=await Promise.all([fetch(CDN+page).then(r=>r.ok?r.text():fetch(CDN+'index.html').then(x=>x.text())),fetch(CDN+'site.js').then(r=>r.text())]);
+let html=tx(h), sj=tx(j);
+html=html.replace(/(src="|href="|url\()(?!https?:|data:|#|\$\{|\/)([\w.-]+\.(?:webp|css|png|jpg|svg|js))/g,(m,a,b)=>b==='site.js'?m:a+CDN+b);
+html=html.replace('<head>','<head><meta name="robots" content="noindex,nofollow">');
+html=html.replace('<script src="site.js"></script>','<script>'+sj.replace(/<\/script/gi,'<\\/script')+'<\/script>');
+document.open();document.write(html);document.close();
+})();
