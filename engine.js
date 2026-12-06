@@ -13,8 +13,8 @@ const docname=doc.replace(/^Dr\.?\s*/i,'');
 const g=C.gender||'';
 const HE=doc?(g==='f'?'she':'he'):'the dentist', HIS=doc?(g==='f'?'her':'his'):"the clinic's", HIM=doc?(g==='f'?'her':'him'):'the clinic';
 const DRS=doc?('Dr '+words(docname).slice(-1)[0]):'the dentist';
-const head=C.clinic;
-const hw=words(C.mastName||head);
+const head=doc||C.clinic;
+const hw=words(doc||C.mastName||head);
 const MAST=hw.map((w,i)=>i===hw.length-1&&hw.length>1?`<em class="w" style="--i:${i}" aria-hidden="true">${w}</em>`:`<span class="w" style="--i:${i}" aria-hidden="true">${w}</span>`).join('');
 const lw=words(head); const LOGO=lw.length>1?lw.slice(0,-1).join(' ')+' <em>'+lw.slice(-1)[0]+'</em>':head;
 const since=+C.since||0, YEARS=since?Math.max(1,2026-since):0;
@@ -30,9 +30,9 @@ const V={
  WA:C.wa||'', PHONE:C.phone||'',
  QUOTE1:C.quote1||'Explains everything clearly, painless treatment', QUOTE2:C.quote2||'Patients recommend the clinic to family and friends',
  THREEGEN:C.threegen||((+C.count>=1000?'thousands':'hundreds')+' of happy smiles'),
- HOME_INTRO:C.intro||`${C.clinic} has cared for patients in ${C.area}, ${C.city}${since?' since '+since:''}. ${C.count} patients rate it ${C.rating} out of 5 on Google, and many come back with their families.`,
+ HOME_INTRO:C.intro||(doc?`${doc} has cared for patients at ${C.clinic} in ${C.area}, ${C.city}${since?' since '+since:''}. ${C.count} patients rate the practice ${C.rating} out of 5 on Google, and many come back with their families.`:null)||`${C.clinic} has cared for patients in ${C.area}, ${C.city}${since?' since '+since:''}. ${C.count} patients rate it ${C.rating} out of 5 on Google, and many come back with their families.`,
  ARCHIVE:C.archive||`Dentistry keeps changing, from digital X rays to modern implants and aligners. What patients come back for has stayed the same: unhurried care, honest explanations, and treatment that is planned around them.`,
- ABOUT_LEDE:C.lede||`The team behind ${C.clinic} in ${C.area}, caring for families${since?' since '+since:' across '+C.city}.`,
+ ABOUT_LEDE:C.lede||(doc?`The dentist behind ${C.clinic} in ${C.area}, caring for families${since?' since '+since:' across '+C.city}.`:null)||`The team behind ${C.clinic} in ${C.area}, caring for families${since?' since '+since:' across '+C.city}.`,
  ABOUT1:C.about1||`${head} has looked after patients at ${C.clinic}, ${C.area}${since?', since '+since:''}.`,
  ABOUT2:C.about2||`On Google, ${C.count} patients give the clinic an average of ${C.rating} out of 5.`,
  CLINIC_LINE:C.clinicLine||(since?`It has served ${C.area} since ${since}.`:`Patients come from across ${C.city}.`),
@@ -43,10 +43,11 @@ const EXTRA=[["from './optics.js'","from '"+CDN+"optics.js'"],
 ['>MBBS</b>','>{{QUALSHORT}}</b>'],['>FAGE</b>','>{{COUNT}}</b>'],['Fellowship, year to add.','Patients who have reviewed the clinic on Google.'],
 ['>2000s</b>','>{{CITY}}</b>'],['A second generation of patients begins to arrive.','Families from across {{CITY}} keep coming back.'],
 ['Outlined cards are milestones still to collect from {{DRS}}','Details shared by the clinic'],
-['JUHU CHURCH ROAD','{{STREETUP}}'],['{{DOC}}, left','Inside {{CLINIC}}'],['One dentist, one address,','One clinic, one address,'],['>His story<','>Our story<'],
-['One dentist across the years means your dental history is already understood','One team across the years means your dental history is already understood'],
+['JUHU CHURCH ROAD','{{STREETUP}}'],['{{DOC}}, left','Inside {{CLINIC}}'],
+
 ["Google's summary of {{COUNT}} patient ratings",'From a patient review on Google'],
 [', arms folded, in a light blue shirt and white turban',''],[', left, in a white shirt and turban, with a guest',' at the clinic'],['{{DRS}} with a guest','At the clinic'],['{{DRS}} with a patient','With a patient']];
+if(!doc) EXTRA.push(['>His story<','>Our story<'],['One dentist, one address,','One clinic, one address,'],['One dentist across the years means your dental history is already understood','One team across the years means your dental history is already understood']);
 const NOSINCE=[['<b data-n="{{SINCE}}" data-from="1940">{{SINCE}}</b><span>{{CLINIC}} opens</span>','<b data-n="8">8</b><span>Core treatments</span>'],
 ['<b data-n="{{YEARS}}">{{YEARS}}</b><span>Years in practice</span>','<b data-n="{{DAYS}}">{{DAYS}}</b><span>Days open a week</span>'],
 ['Issue {{YEARS}}','Issue 01'],['issue {{YEARS}}','issue 01'],['Since {{SINCE}}<i class="sep"></i>{{AREA}}','{{CITY}}<i class="sep"></i>{{AREA}}'],['since {{SINCE}}','rated {{RATING}}'],
@@ -63,7 +64,7 @@ const tx=s=>{
  if(!C.since) for(const [a,b] of NOSINCE) s=s.split(a).join(b);
  s=s.replace(/,[^",]*(?:arms folded|white shirt)[^"]*turban[^"]*/g,'');
  s=s.replace(/\{\{(\w+)\}\}/g,(m,k)=>k in V?esc(V[k]):m);
- const ph=(C.photos||[]).map(p=>/^https?:/.test(p)?p:'https://lh3.googleusercontent.com/grass-cs/'+p+'=w1200-h1500-k-no');
+ const ph=[...(C.docPhoto?[C.docPhoto]:[]),...(C.photos||[])].map(p=>/^https?:/.test(p)?p:'https://lh3.googleusercontent.com/grass-cs/'+p+'=w1200-h1500-k-no');
  s=s.split('doctor.webp').join(ph[0]||'chair.webp');
  s=s.split('moment.webp').join(ph[1]||'tools.webp');
  let k=2; s=s.replace(/\[''\s*,\s*'/g,m=>ph[k]?"['"+ph[k++]+"','":m);
