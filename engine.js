@@ -63,7 +63,7 @@ const tx=s=>{
  for(const [a,b] of EXTRA) s=s.split(a).join(b);
  if(!C.since) for(const [a,b] of NOSINCE) s=s.split(a).join(b);
  s=s.replace(/,[^",]*(?:arms folded|white shirt)[^"]*turban[^"]*/g,'');
- s=s.replace(/\{\{(\w+)\}\}/g,(m,k)=>k in V?esc(V[k]):m);
+ s=s.replace(/\{\{(\w+)\}\}/g,(m,k)=>k in V?(/^(MAPS|WA|PHONE)$/.test(k)?esc(V[k]):esc(V[k]).replace(/'/g,'\u2019')):m);
  const ph=[...(C.docPhoto?[C.docPhoto]:[]),...(C.photos||[])].map(p=>/^https?:/.test(p)?p:'https://lh3.googleusercontent.com/grass-cs/'+p+'=w1200-h1500-k-no');
  s=s.split('doctor.webp').join(ph[0]||'chair.webp');
  s=s.split('moment.webp').join(ph[1]||'tools.webp');
