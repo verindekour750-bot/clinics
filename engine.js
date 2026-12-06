@@ -30,9 +30,9 @@ const V={
  WA:C.wa||'', PHONE:C.phone||'',
  QUOTE1:C.quote1||'Explains everything clearly, painless treatment', QUOTE2:C.quote2||'Patients recommend the clinic to family and friends',
  THREEGEN:C.threegen||((+C.count>=1000?'thousands':'hundreds')+' of happy smiles'),
- HOME_INTRO:C.intro||(doc?`${doc} has cared for patients at ${C.clinic} in ${C.area}, ${C.city}${since?' since '+since:''}. ${C.count} patients rate the practice ${C.rating} out of 5 on Google, and many come back with their families.`:null)||`${C.clinic} has cared for patients in ${C.area}, ${C.city}${since?' since '+since:''}. ${C.count} patients rate it ${C.rating} out of 5 on Google, and many come back with their families.`,
+ HOME_INTRO:C.intro||(doc?`${doc} has cared for patients in ${C.area}, ${C.city}${since?' since '+since:''}. ${C.count} patients rate ${HIM} ${C.rating} out of 5 on Google, and many come back with their families.`:null)||`${C.clinic} has cared for patients in ${C.area}, ${C.city}${since?' since '+since:''}. ${C.count} patients rate it ${C.rating} out of 5 on Google, and many come back with their families.`,
  ARCHIVE:C.archive||`Dentistry keeps changing, from digital X rays to modern implants and aligners. What patients come back for has stayed the same: unhurried care, honest explanations, and treatment that is planned around them.`,
- ABOUT_LEDE:C.lede||(doc?`The dentist behind ${C.clinic} in ${C.area}, caring for families${since?' since '+since:' across '+C.city}.`:null)||`The team behind ${C.clinic} in ${C.area}, caring for families${since?' since '+since:' across '+C.city}.`,
+ ABOUT_LEDE:C.lede||(doc?`${C.role||'Dental surgeon'} in ${C.area}, caring for families${since?' since '+since:' across '+C.city}.`:null)||`The team behind ${C.clinic} in ${C.area}, caring for families${since?' since '+since:' across '+C.city}.`,
  ABOUT1:C.about1||`${head} has looked after patients at ${C.clinic}, ${C.area}${since?', since '+since:''}.`,
  ABOUT2:C.about2||`On Google, ${C.count} patients give the clinic an average of ${C.rating} out of 5.`,
  CLINIC_LINE:C.clinicLine||(since?`It has served ${C.area} since ${since}.`:`Patients come from across ${C.city}.`),
@@ -74,11 +74,32 @@ const tx=s=>{
 };
 const page=window.__PAGE||(/\.html$/.test(parts[2]||'')?parts[2]:'index.html');
 if(C.docPhoto&&/\.txt$/.test(C.docPhoto)){try{C.docPhoto=(await fetch(C.docPhoto).then(r=>r.ok?r.text():'')).trim()}catch(e){C.docPhoto=''}}
-const [h,j]=await Promise.all([fetch(CDN+page).then(r=>r.ok?r.text():fetch(CDN+'index.html').then(x=>x.text())),fetch(CDN+'site.js').then(r=>r.text())]);
+const [h,j,css]=await Promise.all([fetch(CDN+page).then(r=>r.ok?r.text():fetch(CDN+'index.html').then(x=>x.text())),fetch(CDN+'site.js').then(r=>r.text()),fetch(CDN+'site.css').then(r=>r.ok?r.text():'')]);
 let html=tx(h), sj=tx(j);
 html=html.replace(/(src="|href="|url\()(?!https?:|data:|#|\$\{|\/)([\w.-]+\.(?:webp|css|png|jpg|svg|js))/g,(m,a,b)=>b==='site.js'?m:a+CDN+b);
+
+const TH=[["#2bd46e","#0c7a3d","#b8f28c","Playfair Display"],["#ff6b4a","#b8381f","#ffc2a8","Fraunces"],["#3d8bff","#1f4fb8","#a8ccff","DM Serif Display"],["#f2b632","#9a6a00","#ffe29a","Cormorant Garamond"],["#9b6bff","#5b2fc4","#d4c2ff","Instrument Serif"],["#ff4f9a","#b3175c","#ffc0dc","Playfair Display"],["#22d3c5","#0b7f77","#a7f3ec","Fraunces"],["#ff8a1f","#b45309","#ffd2a1","DM Serif Display"],["#ff4d5e","#b4142a","#ffb3bb","Cormorant Garamond"],["#38bdf8","#0369a1","#bae6fd","Instrument Serif"],["#a3e635","#4d7c0f","#e2fbb0","Playfair Display"],["#e8a087","#9a4f3a","#f6d3c6","Fraunces"]];
+const hsh=x=>[...x].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+const th=TH[(C.theme!=null?+C.theme:hsh(slug))%TH.length];
+const hexHue=h=>{const r=parseInt(h.slice(1,3),16)/255,g=parseInt(h.slice(3,5),16)/255,b=parseInt(h.slice(5,7),16)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;if(!d)return 0;let H=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;return (H*60+360)%360};
+const rot=Math.round(hexHue(th[0])-hexHue('#2bd46e'));const rgb=[1,3,5].map(i=>parseInt(th[0].slice(i,i+2),16)).join(',');
+const recolor=x=>x.split('#2bd46e').join(th[0]).split('#3ddc84').join(th[0]).split('#0c7a3d').join(th[1]).split('#b8f28c').join(th[2]).split('43,212,110').join(rgb);
+const fam=th[3],famQ=fam.replace(/ /g,'+');
+const themeHead=`<link href="https://fonts.googleapis.com/css2?family=${famQ}:ital,wght@0,400;1,400${fam==='Instrument Serif'||fam==='DM Serif Display'?'':';1,600;1,700'}&display=swap" rel="stylesheet"><style>:root{--accent:light-dark(${th[1]},${th[0]});--green:${th[0]};--lime:${th[2]};--it:"${fam}",Georgia,serif;--name:"${fam}",Georgia,serif}canvas,.ph .bg,#curtain{filter:hue-rotate(${rot}deg)}</style>`;
+const person=(x,isIndex)=>{if(!doc)return x;const DOCn=esc(doc),ROLE=esc(V.ROLE),AREA=esc(C.area),DRSn=DRS;
+ const cls=[...new Set([C.clinic,C.clinic.replace(/'/g,'’')])];
+ for(const cl of cls){x=x.split(cl+' '+C.area).join(ROLE+', '+AREA).split('<small>'+cl+' <b>').join('<small>'+ROLE+' <b>')}
+ x=x.split("not yet the clinic's official website").join('not yet '+DOCn+'’s official website').split("['clinic.html','Clinic','clinic']").join("['clinic.html','Practice','clinic']").split("'clinic.html':'The clinic'").join("'clinic.html':'The practice'");
+ if(!isIndex)return x;
+ for(const cl of cls){x=x.split('<span>'+cl+' opens</span>').join('<span>Practising since</span>').split('Inside '+cl).join('At the chair, '+AREA).split('<b>'+cl+'</b>').join('<b>'+DOCn+'</b>').split('>'+cl+', ').join('>')}
+ x=x.split('From the clinic').join('From '+DRSn).split('The clinic confirms your slot').join(DRSn+'’s desk confirms your slot').split('Short answers from the clinic').join('Short answers from '+DRSn).split('Please confirm timings with the clinic.').join('Please confirm timings before you visit.').split('>The clinic</a>').join('>The practice</a>').split('with the clinic near').join('with the practice near').split("The clinic's WhatsApp number").join('The WhatsApp number');
+ for(const cl of cls)x=x.split(cl).join(DOCn);
+ return x};
+html=recolor(person(html,page==='index.html'));sj=recolor(person(sj,page==='index.html'));
+html=html.replace('</head>',themeHead+'</head>');
 const jsAsset=x=>x.replace(/(['"`])([\w-]+\.(?:webp|png|jpg|svg))\1/g,(m,q,b)=>q+CDN+b+q);html=jsAsset(html);sj=jsAsset(sj);
 html=html.replace('<head>','<head><meta name="robots" content="noindex,nofollow">');
+if(css)html=html.replace('<link rel="stylesheet" href="'+CDN+'site.css">','<style>'+recolor(css.replace(/url\((?!data:|https?:|"|\')([\w.-]+)\)/g,'url('+CDN+'$1)'))+'</style>');
 html=html.replace('<script src="site.js"></script>','<script>'+sj.replace(/<\/script/gi,'<\\/script')+'<\/script>');
 document.open();document.write(html);document.close();
 })();
