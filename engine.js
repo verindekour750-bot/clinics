@@ -64,7 +64,7 @@ const tx=s=>{
  if(!C.since) for(const [a,b] of NOSINCE) s=s.split(a).join(b);
  s=s.replace(/,[^",]*(?:arms folded|white shirt)[^"]*turban[^"]*/g,'');
  s=s.replace(/\{\{(\w+)\}\}/g,(m,k)=>k in V?(/^(MAPS|WA|PHONE)$/.test(k)?esc(V[k]):esc(V[k]).replace(/'/g,'\u2019')):m);
- const ph=[...(C.docPhoto?[C.docPhoto]:[]),...(C.photos||[])].map(p=>/^https?:/.test(p)?p:'https://lh3.googleusercontent.com/grass-cs/'+p+'=w1200-h1500-k-no');
+ const ph=[...(C.docPhoto?[C.docPhoto]:[]),...(C.photos||[])].map(p=>/^(https?:|data:)/.test(p)?p:'https://lh3.googleusercontent.com/grass-cs/'+p+'=w1200-h1500-k-no');
  s=s.split('doctor.webp').join(ph[0]||'chair.webp');
  s=s.split('moment.webp').join(ph[1]||'tools.webp');
  let k=2; s=s.replace(/\[''\s*,\s*'/g,m=>ph[k]?"['"+ph[k++]+"','":m);
@@ -73,9 +73,11 @@ const tx=s=>{
  return s;
 };
 const page=window.__PAGE||(/\.html$/.test(parts[2]||'')?parts[2]:'index.html');
+if(C.docPhoto&&/\.txt$/.test(C.docPhoto)){try{C.docPhoto=(await fetch(C.docPhoto).then(r=>r.ok?r.text():'')).trim()}catch(e){C.docPhoto=''}}
 const [h,j]=await Promise.all([fetch(CDN+page).then(r=>r.ok?r.text():fetch(CDN+'index.html').then(x=>x.text())),fetch(CDN+'site.js').then(r=>r.text())]);
 let html=tx(h), sj=tx(j);
 html=html.replace(/(src="|href="|url\()(?!https?:|data:|#|\$\{|\/)([\w.-]+\.(?:webp|css|png|jpg|svg|js))/g,(m,a,b)=>b==='site.js'?m:a+CDN+b);
+const jsAsset=x=>x.replace(/(['"`])([\w-]+\.(?:webp|png|jpg|svg))\1/g,(m,q,b)=>q+CDN+b+q);html=jsAsset(html);sj=jsAsset(sj);
 html=html.replace('<head>','<head><meta name="robots" content="noindex,nofollow">');
 html=html.replace('<script src="site.js"></script>','<script>'+sj.replace(/<\/script/gi,'<\\/script')+'<\/script>');
 document.open();document.write(html);document.close();
