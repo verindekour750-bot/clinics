@@ -46,7 +46,7 @@
     var rating = Number(D.rating).toFixed(1), nrev = roundN(D.reviews);
     var hours = D.hours || 'Call the clinic for timings';
     var waText = encodeURIComponent('Hello, I would like to fix an appointment with ' + D.name + '.');
-    var MONO = monogram(ini), PORT = D.photo || portrait();
+    var MONO = monogram(ini), PORT = D.photo || portrait(), PORT2 = D.photo2 || PORT;
     var stars = '<span class="tk-stars">★★★★★</span>';
     var odisha = /odisha/i.test(D.state);
 
@@ -117,7 +117,7 @@
     h = swap(h, '<!-- ============ ABOUT', '<!-- ============ DISEASES',
       '<!-- ============ ABOUT ============ -->\n<section class="about lightbox light" id="about" aria-labelledby="about-title">\n  <div class="lb-tubes" aria-hidden="true"></div>\n  <div class="wrap about-grid">\n    <div class="about-left">\n' +
       '      <img class="float fl-steth" data-float="0.04" data-rot="6" src="assets/stethoscope.webp" data-n="stethoscope" width="419" height="770" alt="" loading="lazy">\n' +
-      '      <figure class="scan pfilm" id="scan">\n        <span class="clip" aria-hidden="true"></span>\n        <div class="scan-frame">\n          <img class="scan-img" id="scan-img" src="' + PORT + '" data-n="doc-suit-crop" width="540" height="675" alt="' + esc(D.name) + '">\n        </div>\n' +
+      '      <figure class="scan pfilm" id="scan">\n        <span class="clip" aria-hidden="true"></span>\n        <div class="scan-frame">\n          <img class="scan-img" id="scan-img" src="' + PORT2 + '" data-n="doc-suit-crop" width="540" height="675" alt="' + esc(D.name) + '">\n        </div>\n' +
       '        <figcaption class="mono"><span>' + esc(D.name) + '</span><span>' + esc(D.creds || D.role) + '</span></figcaption>\n      </figure>\n    </div>\n\n' +
       '    <div class="about-copy">\n      <p class="tag mono">About</p>\n      <h2 class="h-xl" id="about-title">Care for your gut, close to home.</h2>\n      <p class="serif about-sub">In ' + esc(D.area) + ', ' + esc(D.city) + '.</p>\n      <div class="prose">\n' +
       '        <p>' + esc(D.name) + ' looks after problems of the stomach, liver and gut in ' + esc(D.area) + ', ' + esc(D.city) + '. Patients come here for acidity and ulcers, liver trouble and jaundice, gall stones, pancreatitis, bowel problems and digestive bleeding, and for tests such as endoscopy and colonoscopy.</p>\n' +
