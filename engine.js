@@ -65,8 +65,12 @@ const tx=s=>{
  s=s.replace(/,[^",]*(?:arms folded|white shirt)[^"]*turban[^"]*/g,'');
  s=s.replace(/\{\{(\w+)\}\}/g,(m,k)=>k in V?(/^(MAPS|WA|PHONE)$/.test(k)?esc(V[k]):esc(V[k]).replace(/'/g,'\u2019')):m);
  const ph=[...(C.docPhoto?[C.docPhoto]:[]),...(C.photos||[])].map(p=>/^(https?:|data:)/.test(p)?p:'https://lh3.googleusercontent.com/grass-cs/'+p+'=w1200-h1500-k-no');
- s=s.split('doctor.webp').join(ph[0]||'chair.webp');
- s=s.split('moment.webp').join(ph[1]||'tools.webp');
+ const mono=()=>{const nm=(doc||C.clinic);const ini=nm.replace(/^Dr\.?\s+/,'').split(/\s+/).filter(w=>/^[A-Za-z]/.test(w)).map(w=>w[0].toUpperCase()).slice(0,2).join('');const role=(C.role||'Dental Surgeon').toUpperCase();const e=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 853 1150"><defs><radialGradient id="g" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#ffffff" stop-opacity=".10"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs><circle cx="426" cy="540" r="340" fill="url(#g)"/><circle cx="426" cy="540" r="330" fill="none" stroke="ACCENTCLR" stroke-width="5"/><circle cx="426" cy="540" r="300" fill="none" stroke="#f4f1ea" stroke-opacity=".25" stroke-width="1.5"/><text x="426" y="${ini.length>1?640:650}" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-size="${ini.length>1?290:330}" fill="#f4f1ea">${e(ini)}</text><text x="426" y="960" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="38" letter-spacing="6" fill="ACCENTCLR">${e(nm.toUpperCase())}</text><text x="426" y="1015" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="24" letter-spacing="8" fill="#f4f1ea" fill-opacity=".7">${e(role)}</text></svg>`;
+return 'data:image/svg+xml,'+encodeURIComponent(svg).replace(/ACCENTCLR/g,'ACCENTCLR')};
+const clinicPh=(C.photos||[]).map(p=>/^(https?:|data:)/.test(p)?p:'https://lh3.googleusercontent.com/grass-cs/'+p+'=w1200-h1500-k-no');
+s=s.split('doctor.webp').join(C.docPhoto?ph[0]:(doc?mono():(ph[0]||'chair.webp')));
+ s=s.split('moment.webp').join((C.docPhoto?ph[1]:clinicPh[0])||'tools.webp');
  let k=2; s=s.replace(/\[''\s*,\s*'/g,m=>ph[k]?"['"+ph[k++]+"','":m);
  s=s.split(C.clinic+', '+C.clinic).join(C.clinic).split(C.addr1+', <em>'+(C.street||C.area)+'</em>').join(C.addr1+', <em>'+C.area+'</em>');
  if(!doc) s=s.replace(/\. the dentist/g,'. The dentist').replace(/before the dentist begins/g,'before treatment begins');
@@ -97,6 +101,7 @@ const person=(x,isIndex)=>{if(!doc)return x;const DOCn=esc(doc),ROLE=esc(V.ROLE)
  return x};
 html=recolor(person(html,page==='index.html'));sj=recolor(person(sj,page==='index.html'));
 html=html.replace('</head>',themeHead+'</head>');
+html=html.split('ACCENTCLR').join(encodeURIComponent(th[0]));
 const jsAsset=x=>x.replace(/(['"`])([\w-]+\.(?:webp|png|jpg|svg))\1/g,(m,q,b)=>q+CDN+b+q);html=jsAsset(html);sj=jsAsset(sj);
 html=html.replace('<head>','<head><meta name="robots" content="noindex,nofollow">');
 if(css)html=html.replace('<link rel="stylesheet" href="'+CDN+'site.css">','<style>'+recolor(css.replace(/url\((?!data:|https?:|"|\')([\w.-]+)\)/g,'url('+CDN+'$1)'))+'</style>');
