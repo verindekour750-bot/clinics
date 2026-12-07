@@ -85,7 +85,7 @@ const hexHue=h=>{const r=parseInt(h.slice(1,3),16)/255,g=parseInt(h.slice(3,5),1
 const rot=Math.round(hexHue(th[0])-hexHue('#2bd46e'));const rgb=[1,3,5].map(i=>parseInt(th[0].slice(i,i+2),16)).join(',');
 const recolor=x=>x.split('#2bd46e').join(th[0]).split('#3ddc84').join(th[0]).split('#0c7a3d').join(th[1]).split('#b8f28c').join(th[2]).split('43,212,110').join(rgb);
 const fam=th[3],famQ=fam.replace(/ /g,'+');
-const themeHead=`<link href="https://fonts.googleapis.com/css2?family=${famQ}:ital,wght@0,400;1,400${fam==='Instrument Serif'||fam==='DM Serif Display'?'':';1,600;1,700'}&display=swap" rel="stylesheet"><style>:root{--accent:light-dark(${th[1]},${th[0]});--green:${th[0]};--lime:${th[2]};--it:"${fam}",Georgia,serif;--name:"${fam}",Georgia,serif}canvas,.ph .bg,#curtain,.poster,[style*="halftone.webp"]{filter:hue-rotate(${rot}deg)}</style>`;
+const themeHead=`<link href="https://fonts.googleapis.com/css2?family=${famQ}:ital,wght@0,400;1,400${fam==='Instrument Serif'||fam==='DM Serif Display'?'':';1,600;1,700'}&display=swap" rel="stylesheet"><style>:root{--accent:light-dark(${th[1]},${th[0]});--green:${th[0]};--lime:${th[2]};--it:"${fam}",Georgia,serif;--name:"${fam}",Georgia,serif}</style>`;
 const person=(x,isIndex)=>{if(!doc)return x;const DOCn=esc(doc),ROLE=esc(V.ROLE),AREA=esc(C.area),DRSn=DRS;
  const cls=[...new Set([C.clinic,C.clinic.replace(/'/g,'’')])];
  for(const cl of cls){x=x.split(cl+' '+C.area).join(ROLE+', '+AREA).split('<small>'+cl+' <b>').join('<small>'+ROLE+' <b>')}
