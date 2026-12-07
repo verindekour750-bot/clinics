@@ -69,7 +69,8 @@ const tx=s=>{
 const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 853 1150"><defs><radialGradient id="g" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#ffffff" stop-opacity=".10"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs><circle cx="426" cy="540" r="340" fill="url(#g)"/><circle cx="426" cy="540" r="330" fill="none" stroke="ACCENTCLR" stroke-width="5"/><circle cx="426" cy="540" r="300" fill="none" stroke="#f4f1ea" stroke-opacity=".25" stroke-width="1.5"/><text x="426" y="${ini.length>1?640:650}" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-size="${ini.length>1?290:330}" fill="#f4f1ea">${e(ini)}</text><text x="426" y="960" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="38" letter-spacing="6" fill="ACCENTCLR">${e(nm.toUpperCase())}</text><text x="426" y="1015" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="24" letter-spacing="8" fill="#f4f1ea" fill-opacity=".7">${e(role)}</text></svg>`;
 return 'data:image/svg+xml,'+encodeURIComponent(svg).replace(/ACCENTCLR/g,'ACCENTCLR')};
 const clinicPh=(C.photos||[]).map(p=>/^(https?:|data:)/.test(p)?p:'https://lh3.googleusercontent.com/grass-cs/'+p+'=w1200-h1500-k-no');
-s=s.split('doctor.webp').join(C.docPhoto?ph[0]:(doc?mono():(ph[0]||'chair.webp')));
+const holder=()=>{const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800"><rect x="0" y="0" width="640" height="800" rx="28" fill="#ffffff"/><rect x="22" y="22" width="596" height="756" rx="18" fill="none" stroke="#c9c4ba" stroke-width="3" stroke-dasharray="14 12"/><g fill="none" stroke="#9a958c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><circle cx="320" cy="268" r="74"/><path d="M178 470c22-70 80-108 142-108s120 38 142 108"/></g><text x="320" y="575" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="44" fill="#2b2a27">Your picture</text><text x="320" y="630" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="44" fill="#2b2a27">would be here</text></svg>`;return 'data:image/svg+xml,'+encodeURIComponent(svg)};
+s=s.split('doctor.webp').join(C.docPhoto?ph[0]:holder());
  s=s.split('moment.webp').join((C.docPhoto?ph[1]:clinicPh[0])||'tools.webp');
  let k=2; s=s.replace(/\[''\s*,\s*'/g,m=>ph[k]?"['"+ph[k++]+"','":m);
  s=s.split(C.clinic+', '+C.clinic).join(C.clinic).split(C.addr1+', <em>'+(C.street||C.area)+'</em>').join(C.addr1+', <em>'+C.area+'</em>');
@@ -100,9 +101,17 @@ const person=(x,isIndex)=>{if(!doc)return x;const DOCn=esc(doc),ROLE=esc(V.ROLE)
  for(const cl of cls)x=x.split(cl).join(DOCn);
  return x};
 html=recolor(person(html,page==='index.html'));sj=recolor(person(sj,page==='index.html'));
-html=html.replace('</head>',themeHead+'</head>');
+const heroCss='<style>.cover .star{display:flex;align-items:flex-end;justify-content:center;width:min(42vw,600px);--ds:'+(C.docScale||1)+'}.cover .star img{height:auto;width:auto;max-width:calc(100% * var(--ds));max-height:100%;object-fit:contain}@media(max-width:700px){.cover .star{width:82vw;bottom:205px}.cover .star img{-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}.cover .star img[src^="data:image/svg"]{-webkit-mask-image:none;mask-image:none;max-width:62%}}@media (hover:none),(max-width:700px){.edit{height:auto!important}.edit .pinbox{position:static;height:auto;overflow:visible;padding:64px 0 32px}.edit .track{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;transform:none!important;padding-bottom:12px;scrollbar-width:none}.edit .track::-webkit-scrollbar{display:none}.edit figure{scroll-snap-align:center}.edit .bar2{display:none}.sw .w{padding-bottom:.24em;margin-bottom:-.08em}.sw .w>span{transition-duration:.75s}[data-cine]{clip-path:none!important}}</style>';
+html=html.replace('</head>',themeHead+heroCss+'</head>');
 html=html.split('ACCENTCLR').join(encodeURIComponent(th[0]));
 const jsAsset=x=>x.replace(/(['"`])([\w-]+\.(?:webp|png|jpg|svg))\1/g,(m,q,b)=>q+CDN+b+q);html=jsAsset(html);sj=jsAsset(sj);
+const MOBQ="matchMedia('(hover: none), (max-width: 700px)').matches";
+sj='const MOB='+MOBQ+';'+sj;
+sj=sj.replace("const px=[...document.querySelectorAll('[data-speed]')];","const px=MOB?[]:[...document.querySelectorAll('[data-speed]')];");
+sj=sj.replace("const cine=[...document.querySelectorAll('[data-cine]')];","const cine=MOB?[]:[...document.querySelectorAll('[data-cine]')];");
+sj=sj.replace("if(!tr||reduce)return;","if(!tr||reduce||MOB)return;");
+html=html.replace("addEventListener('scroll',cov,{passive:true});cov()","if(!"+MOBQ+")addEventListener('scroll',cov,{passive:true});cov()");
+
 html=html.replace('<head>','<head><meta name="robots" content="noindex,nofollow">');
 if(css)html=html.replace('<link rel="stylesheet" href="'+CDN+'site.css">','<style>'+recolor(css.replace(/url\((?!data:|https?:|"|\')([\w.-]+)\)/g,'url('+CDN+'$1)'))+'</style>');
 html=html.replace('<script src="site.js"></script>','<script>'+sj.replace(/<\/script/gi,'<\\/script')+'<\/script>');
